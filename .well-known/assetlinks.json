@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.shadinaga.OptoCharts",
+    "sha256_cert_fingerprints": [B6:B1:46:C5:F5:6E:52:EB:7E:EB:C2:31:29:8C:FD:0C:63:5C:73:78:9A:6D:7D:79:DB:33:20:F9:70:9B:89:9C]
+  }
+}]
