@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OptoCharts remote</title>
+<style>body{font-family:system-ui,sans-serif;background:#f4f6fa;color:#141a26;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.c{background:#fff;border-radius:16px;padding:28px;max-width:360px;text-align:center;box-shadow:0 2px 12px #0001}
+a.b{display:block;margin-top:14px;padding:14px;border-radius:12px;background:#2f6fe0;color:#fff;text-decoration:none;font-weight:600}
+a.s{background:#eef1f7;color:#141a26}</style></head><body><div class="c">
+<h2>OptoCharts remote</h2><p id="msg">Opening the app…</p>
+<a class="b" id="open" href="#">Open the app</a>
+<a class="b s" id="play" href="#">Get it on Google Play</a>
+</div>
+<script>
+var PKG = "com.shadinaga.OptoCharts";                    // applicationId of the Google Play app
+var PLAY = "https://play.google.com/store/apps/details?id=" + PKG;
+var q = new URLSearchParams(location.search);
+var h = q.get("h"), p = q.get("p") || "8765", k = q.get("k");
+document.getElementById("play").href = PLAY;
+var valid = /^\d{1,3}(\.\d{1,3}){3}$/.test(h || "") && /^\d{1,5}$/.test(p) && /^\d{4,8}$/.test(k || "");
+var android = /Android/i.test(navigator.userAgent);
+if (!valid) {
+  document.getElementById("msg").textContent = "This link is not valid. Scan the code on the screen again.";
+  document.getElementById("open").style.display = "none";
+} else if (android) {
+  // Chrome opens the app, and goes to Google Play by itself when the app is not installed
+  var intent = "intent://pair?h=" + h + "&p=" + p + "&k=" + k +
+      "#Intent;scheme=optocharts;package=" + PKG +
+      ";S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end";
+  document.getElementById("open").href = intent;
+  location.replace(intent);
+  setTimeout(function () { document.getElementById("msg").textContent = "If nothing happened, tap a button:"; }, 2500);
+} else {
+  document.getElementById("msg").textContent = "The remote app is for Android phones. On a computer, open the address shown on the screen in your browser.";
+  document.getElementById("open").style.display = "none";
+}
+</script></body></html>
